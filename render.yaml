@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: openwa
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health/ready
+    envVars:
+      - key: PORT
+        value: 2785
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_START_SESSIONS
+        value: true
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: API_MASTER_KEY
+        generateValue: true
+    disk:
+      name: openwa-data
+      mountPath: /app/data
+      sizeGB: 5
